@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "Task": {
+      "title": "Task",
+      "description": "A task created by the user to be planned and prioritized",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["todo", "in_progress", "done"] },
+        "priority": { "type": "string", "enum": ["high", "medium", "low"] },
+        "dueDate": { "type": "string", "format": "date-time" },
+        "estimatedDuration": { "type": "number", "description": "Duration in minutes" },
+        "category": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "status", "priority", "dueDate", "estimatedDuration"]
+    },
+    "ScheduleBlock": {
+      "title": "Schedule Block",
+      "description": "An allocated time slot on the calendar for a task",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "taskId": { "type": "string" },
+        "taskTitle": { "type": "string" },
+        "startTime": { "type": "string", "format": "date-time" },
+        "endTime": { "type": "string", "format": "date-time" },
+        "isFixed": { "type": "boolean" }
+      },
+      "required": ["id", "taskId", "taskTitle", "startTime", "endTime"]
+    },
+    "UserSettings": {
+      "title": "User Settings",
+      "description": "Configuration preferences for the user's daily focus hours and productivity styles",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "workStartHour": { "type": "number", "description": "Start hour of work, e.g., 9" },
+        "workEndHour": { "type": "number", "description": "End hour of work, e.g., 17" },
+        "productivityMethod": { "type": "string", "enum": ["time-blocking", "eat-the-frog", "eisenhower", "pomodoro"] }
+      },
+      "required": ["userId", "workStartHour", "workEndHour", "productivityMethod"]
+    }
+  },
+  "firestore": {
+    "/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Collection of tasks"
+    },
+    "/schedule/{blockId}": {
+      "schema": "ScheduleBlock",
+      "description": "Collection of calendar schedule blocks for tasks"
+    },
+    "/userSettings/{userId}": {
+      "schema": "UserSettings",
+      "description": "User specific productivity options"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /tasks/{taskId} {
+      allow read, write: if true;
+    }
+    match /schedule/{blockId} {
+      allow read, write: if true;
+    }
+    match /userSettings/{userId} {
+      allow read, write: if true;
+    }
+    match /test_conn/{document} {
+      allow read, write: if true;
+    }
+  }
+}
