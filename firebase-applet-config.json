@@ -1,7 +1,7 @@
 {
   "projectId": "centering-beanbag-qsjh2",
   "appId": "1:513588455894:web:ad4196239b982fa8099c77",
-  "apiKey": "AIzaSyBi-vvaW8HLE9PHwm7n2OmdKE0d-1e8jgE",
+  "apiKey": "GEMINI_API_KEY",
   "authDomain": "centering-beanbag-qsjh2.firebaseapp.com",
   "firestoreDatabaseId": "ai-studio-f4aecebd-3ff2-4bc6-89cb-36b04f5fe429",
   "storageBucket": "centering-beanbag-qsjh2.firebasestorage.app",
